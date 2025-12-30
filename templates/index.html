@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Analyzer</title>
+</head>
+<body>
+    <h1>AI Resume Analyzer</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <p>
+            Resume (.txt):
+            <input type="file" name="resume" required>
+        </p>
+        <p>
+            Job Description (.txt):
+            <input type="file" name="job" required>
+        </p>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if text_score %}
+        <hr>
+        <h2>Results</h2>
+        <p><b>Text Match Score:</b> {{ text_score }}%</p>
+        <p><b>Skill Match Score:</b> {{ skill_score }}%</p>
+
+        <p><b>Resume Skills:</b> {{ resume_skills }}</p>
+        <p><b>Job Skills:</b> {{ job_skills }}</p>
+
+        <p><b>Missing Skills:</b> {{ missing_skills }}</p>
+    {% endif %}
+</body>
+</html>
